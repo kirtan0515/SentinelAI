@@ -1,164 +1,270 @@
-<mxfile host="app.diagrams.net">
-  <diagram name="SentinelAI Architecture" id="sentinel-arch">
-    <mxGraphModel dx="1422" dy="762" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1200" math="0" shadow="0">
+<mxfile host="app.diagrams.net" modified="2025-01-20" agent="SentinelAI" version="22.1.0">
+  <diagram name="SentinelAI - System Architecture" id="sentinelai-full">
+    <mxGraphModel dx="2074" dy="1156" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
-        <!-- Title -->
-        <mxCell id="title" value="SentinelAI — Enterprise AI Security Gateway Architecture" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;fontColor=#232F3E;" vertex="1" parent="1">
-          <mxGeometry x="400" y="20" width="600" height="40" as="geometry" />
+        <!-- ============ BACKGROUND & TITLE ============ -->
+        <mxCell id="bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#CCCCCC;arcSize=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1880" height="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="SentinelAI — System Architecture" style="text;html=1;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;fontColor=#232F3E;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="60" y="35" width="500" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Enterprise AI Security Gateway" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#666666;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="60" y="60" width="300" height="20" as="geometry" />
         </mxCell>
 
-        <!-- Users / Clients -->
-        <mxCell id="users-group" value="Users" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;fontColor=#ffffff;strokeColor=#232F3E;fontSize=11;verticalAlign=top;fontStyle=1;" vertex="1" parent="1">
-          <mxGeometry x="50" y="80" width="300" height="100" as="geometry" />
+        <!-- ============ USERS REGION ============ -->
+        <mxCell id="users-region" value="Users &amp; Clients" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#147EBA;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#147EBA;arcSize=4;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="60" y="100" width="320" height="160" as="geometry" />
         </mxCell>
-        <mxCell id="browser" value="&#xa;Browser&#xa;(Web App)" style="shape=mxgraph.aws4.client;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;pointerEvents=1;" vertex="1" parent="1">
-          <mxGeometry x="80" y="110" width="50" height="50" as="geometry" />
+        <mxCell id="user-browser" value="Web Browser" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=0;aspect=fixed;pointerEvents=1;shape=mxgraph.aws4.client;" vertex="1" parent="1">
+          <mxGeometry x="90" y="150" width="48" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="mobile" value="&#xa;Mobile&#xa;(Future)" style="shape=mxgraph.aws4.mobile_client;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;" vertex="1" parent="1">
-          <mxGeometry x="170" y="110" width="40" height="50" as="geometry" />
+        <mxCell id="user-mobile" value="Mobile App" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.mobile_client;" vertex="1" parent="1">
+          <mxGeometry x="190" y="150" width="35" height="48" as="geometry" />
         </mxCell>
-        <mxCell id="apiuser" value="&#xa;API&#xa;Client" style="shape=mxgraph.aws4.traditional_server;outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;" vertex="1" parent="1">
-          <mxGeometry x="260" y="110" width="40" height="50" as="geometry" />
-        </mxCell>
-
-        <!-- CloudFront / ALB -->
-        <mxCell id="alb" value="Application&#xa;Load Balancer" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elasticloadbalancing;" vertex="1" parent="1">
-          <mxGeometry x="170" y="240" width="50" height="50" as="geometry" />
+        <mxCell id="user-api" value="API Clients" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.traditional_server;" vertex="1" parent="1">
+          <mxGeometry x="285" y="150" width="48" height="48" as="geometry" />
         </mxCell>
 
-        <!-- Frontend -->
-        <mxCell id="frontend-box" value="Frontend (Next.js 14)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontColor=#ffffff;strokeColor=#FF9900;fontSize=11;verticalAlign=top;fontStyle=1;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="400" y="80" width="250" height="120" as="geometry" />
-        </mxCell>
-        <mxCell id="fe-pages" value="Pages: Dashboard, Chat,&#xa;Documents, Security,&#xa;Admin, Audit, Settings" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="420" y="105" width="200" height="50" as="geometry" />
-        </mxCell>
-        <mxCell id="fe-tech" value="React + TypeScript + Tailwind&#xa;Zustand + Recharts + Axios" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="420" y="155" width="200" height="30" as="geometry" />
+        <!-- ============ LOAD BALANCER ============ -->
+        <mxCell id="alb" value="Application&lt;br&gt;Load Balancer" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#8C4FFF;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elasticloadbalancing;" vertex="1" parent="1">
+          <mxGeometry x="195" y="310" width="48" height="48" as="geometry" />
         </mxCell>
 
-        <!-- Backend API -->
-        <mxCell id="backend-box" value="Backend API (FastAPI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3F8624;fontColor=#ffffff;strokeColor=#3F8624;fontSize=11;verticalAlign=top;fontStyle=1;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="400" y="240" width="250" height="90" as="geometry" />
+        <!-- ============ FRONTEND REGION ============ -->
+        <mxCell id="frontend-region" value="Presentation Layer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#FF9900;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#FF9900;arcSize=4;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="450" y="100" width="400" height="160" as="geometry" />
         </mxCell>
-        <mxCell id="be-features" value="REST API + WebSocket&#xa;JWT Auth + RBAC + Rate Limiting&#xa;Swagger Docs + Prometheus Metrics" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="420" y="265" width="220" height="50" as="geometry" />
+        <mxCell id="nextjs" value="Next.js 14&lt;br&gt;React + TypeScript" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;fontColor=#FFFFFF;strokeColor=none;fontSize=10;fontStyle=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="475" y="140" width="150" height="50" as="geometry" />
         </mxCell>
-
-        <!-- Security Engine -->
-        <mxCell id="security-box" value="Security Engine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DD3522;fontColor=#ffffff;strokeColor=#DD3522;fontSize=11;verticalAlign=top;fontStyle=1;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="400" y="370" width="250" height="130" as="geometry" />
+        <mxCell id="fe-features" value="• Dashboard &amp; Analytics&#xa;• AI Chat Interface&#xa;• Document Management&#xa;• Admin Portal&#xa;• Security Monitoring" style="text;html=1;align=left;verticalAlign=top;fontSize=9;fontColor=#333333;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="645" y="130" width="180" height="80" as="geometry" />
         </mxCell>
-        <mxCell id="sec-detect" value="Prompt Injection Detector (40+ patterns)&#xa;Jailbreak Detector (50+ patterns)&#xa;Sensitive Data Detector (PII masking)&#xa;Heuristic Analyzer (entropy, encoding)&#xa;Response Filter (output validation)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="415" y="395" width="225" height="80" as="geometry" />
+        <mxCell id="tailwind" value="Tailwind CSS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#06B6D4;fontColor=#FFFFFF;strokeColor=none;fontSize=8;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="475" y="200" width="70" height="25" as="geometry" />
         </mxCell>
-        <mxCell id="sec-score" value="Scoring: allow / flag / mask / block" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=8;fontColor=#ffcccc;fontStyle=2;" vertex="1" parent="1">
-          <mxGeometry x="415" y="478" width="220" height="15" as="geometry" />
+        <mxCell id="zustand" value="Zustand" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#764ABC;fontColor=#FFFFFF;strokeColor=none;fontSize=8;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="555" y="200" width="55" height="25" as="geometry" />
         </mxCell>
-
-        <!-- AI Gateway -->
-        <mxCell id="gateway-box" value="AI Gateway (Router)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C4FFF;fontColor=#ffffff;strokeColor=#8C4FFF;fontSize=11;verticalAlign=top;fontStyle=1;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="400" y="540" width="250" height="110" as="geometry" />
-        </mxCell>
-        <mxCell id="gw-features" value="Circuit Breaker (per provider)&#xa;Retry + Exponential Backoff&#xa;Automatic Fallback Chains&#xa;Cost Estimation + Token Counting" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="415" y="565" width="225" height="65" as="geometry" />
+        <mxCell id="recharts" value="Recharts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6B6B;fontColor=#FFFFFF;strokeColor=none;fontSize=8;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="200" width="55" height="25" as="geometry" />
         </mxCell>
 
-        <!-- LLM Providers -->
-        <mxCell id="llm-group" value="LLM Providers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;fontColor=#ffffff;strokeColor=#232F3E;fontSize=11;verticalAlign=top;fontStyle=1;dashed=1;dashPattern=5 5;" vertex="1" parent="1">
-          <mxGeometry x="750" y="520" width="350" height="150" as="geometry" />
+        <!-- ============ BACKEND API REGION ============ -->
+        <mxCell id="backend-region" value="Application Layer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#3F8624;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#3F8624;arcSize=4;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="450" y="290" width="400" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="ollama-box" value="Ollama ★&#xa;Llama 3&#xa;FREE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3F8624;fontColor=#ffffff;strokeColor=#3F8624;fontSize=9;fontStyle=1;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="770" y="555" width="70" height="70" as="geometry" />
+        <mxCell id="fastapi" value="FastAPI" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#009688;fontColor=#FFFFFF;strokeColor=none;fontSize=11;fontStyle=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="475" y="330" width="90" height="40" as="geometry" />
         </mxCell>
-        <mxCell id="openai-box" value="OpenAI&#xa;GPT-4&#xa;(paid)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#545B64;fontColor=#ffffff;strokeColor=#545B64;fontSize=9;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="855" y="555" width="70" height="70" as="geometry" />
+        <mxCell id="be-middleware" value="Middleware Stack&#xa;CORS • Security Headers&#xa;Rate Limiter (Redis)&#xa;JWT Authentication" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;fontColor=#333333;strokeColor=#3F8624;fontSize=9;arcSize=6;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="580" y="320" width="160" height="65" as="geometry" />
         </mxCell>
-        <mxCell id="anthropic-box" value="Anthropic&#xa;Claude&#xa;(paid)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#545B64;fontColor=#ffffff;strokeColor=#545B64;fontSize=9;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="940" y="555" width="70" height="70" as="geometry" />
+        <mxCell id="be-routes" value="REST API + WebSocket" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F5E9;fontColor=#2E7D32;strokeColor=#2E7D32;fontSize=8;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="475" y="380" width="120" height="22" as="geometry" />
         </mxCell>
-        <mxCell id="google-box" value="Google&#xa;Gemini&#xa;(paid)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#545B64;fontColor=#ffffff;strokeColor=#545B64;fontSize=9;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="1025" y="555" width="60" height="70" as="geometry" />
+        <mxCell id="be-pydantic" value="Pydantic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E91E63;fontColor=#FFFFFF;strokeColor=none;fontSize=8;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="330" width="55" height="22" as="geometry" />
         </mxCell>
-
-        <!-- RAG Pipeline -->
-        <mxCell id="rag-box" value="RAG Pipeline" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1061B0;fontColor=#ffffff;strokeColor=#1061B0;fontSize=11;verticalAlign=top;fontStyle=1;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="750" y="370" width="350" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="rag-steps" value="Upload → Extract (PDF/DOCX/TXT) → Chunk (recursive + overlap)&#xa;→ Embed (Ollama nomic-embed-text, FREE) → Store (pgvector)&#xa;→ Query (cosine similarity) → Context → LLM → Answer + Sources" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="765" y="400" width="325" height="55" as="geometry" />
+        <mxCell id="be-sqla" value="SQLAlchemy" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D32F2F;fontColor=#FFFFFF;strokeColor=none;fontSize=8;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="760" y="360" width="70" height="22" as="geometry" />
         </mxCell>
 
-        <!-- Data Layer -->
-        <mxCell id="postgres" value="PostgreSQL 16&#xa;+ pgvector" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;" vertex="1" parent="1">
-          <mxGeometry x="80" y="400" width="50" height="50" as="geometry" />
+        <!-- ============ SECURITY ENGINE REGION ============ -->
+        <mxCell id="security-region" value="Security Engine" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#DD3522;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#DD3522;arcSize=4;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="450" y="450" width="400" height="180" as="geometry" />
         </mxCell>
-        <mxCell id="redis" value="Redis 7&#xa;(Cache + Rate Limit)" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elasticache;" vertex="1" parent="1">
-          <mxGeometry x="200" y="400" width="50" height="50" as="geometry" />
+        <mxCell id="sec-injection" value="Prompt Injection&#xa;Detector&#xa;(40+ patterns)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFEBEE;fontColor=#C62828;strokeColor=#EF5350;fontSize=9;fontStyle=0;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="470" y="490" width="110" height="55" as="geometry" />
         </mxCell>
-        <mxCell id="ollama-svc" value="Ollama ★&#xa;(Local LLM + Embed)" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#01A88D;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=10;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.sagemaker;" vertex="1" parent="1">
-          <mxGeometry x="80" y="540" width="50" height="50" as="geometry" />
+        <mxCell id="sec-jailbreak" value="Jailbreak&#xa;Detector&#xa;(50+ patterns)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E0;fontColor=#E65100;strokeColor=#FF9800;fontSize=9;fontStyle=0;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="590" y="490" width="110" height="55" as="geometry" />
         </mxCell>
-
-        <!-- Monitoring -->
-        <mxCell id="monitoring-box" value="Observability" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7157B;fontColor=#ffffff;strokeColor=#E7157B;fontSize=11;verticalAlign=top;fontStyle=1;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="750" y="80" width="350" height="100" as="geometry" />
+        <mxCell id="sec-pii" value="PII Detector&#xa;&amp; Masker&#xa;(30+ types)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8E1;fontColor=#F57F17;strokeColor=#FFC107;fontSize=9;fontStyle=0;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="710" y="490" width="110" height="55" as="geometry" />
         </mxCell>
-        <mxCell id="mon-items" value="Prometheus (metrics scraping + alerting)&#xa;Grafana (dashboards + visualization)&#xa;Structured Logging (structlog, JSON, request tracing)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="770" y="105" width="310" height="55" as="geometry" />
+        <mxCell id="sec-heuristic" value="Heuristic Analyzer&#xa;(entropy, encoding, unicode)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E5F5;fontColor=#6A1B9A;strokeColor=#AB47BC;fontSize=8;fontStyle=0;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="470" y="560" width="160" height="40" as="geometry" />
         </mxCell>
-
-        <!-- CI/CD -->
-        <mxCell id="cicd-box" value="CI/CD (GitHub Actions)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;fontColor=#ffffff;strokeColor=#545B64;fontSize=11;verticalAlign=top;fontStyle=1;arcSize=8;" vertex="1" parent="1">
-          <mxGeometry x="750" y="220" width="350" height="90" as="geometry" />
-        </mxCell>
-        <mxCell id="cicd-flow" value="Push → Lint → Test → Security Scan → Build Docker&#xa;→ Push ECR → Deploy Staging → Approve → Deploy Prod&#xa;Rollback available on failure" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=9;fontColor=#ffffff;" vertex="1" parent="1">
-          <mxGeometry x="770" y="245" width="310" height="50" as="geometry" />
+        <mxCell id="sec-scorer" value="Security Scorer&#xa;→ allow | flag | mask | block" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DD3522;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontStyle=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="645" y="560" width="180" height="40" as="geometry" />
         </mxCell>
 
-        <!-- Deployment Options -->
-        <mxCell id="deploy-box" value="Deployment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;fontColor=#ffffff;strokeColor=#545B64;fontSize=11;verticalAlign=top;fontStyle=1;arcSize=8;dashed=1;dashPattern=5 5;" vertex="1" parent="1">
-          <mxGeometry x="50" y="680" width="1060" height="80" as="geometry" />
+        <!-- ============ AI GATEWAY REGION ============ -->
+        <mxCell id="gateway-region" value="AI Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#8C4FFF;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#8C4FFF;arcSize=4;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="450" y="660" width="400" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="deploy-local" value="LOCAL&#xa;Docker Compose" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#3F8624;fontColor=#ffffff;strokeColor=#3F8624;fontSize=9;fontStyle=1;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="100" y="710" width="120" height="35" as="geometry" />
+        <mxCell id="gw-router" value="Gateway Router" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C4FFF;fontColor=#FFFFFF;strokeColor=none;fontSize=10;fontStyle=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="475" y="700" width="110" height="35" as="geometry" />
         </mxCell>
-        <mxCell id="deploy-k8s" value="KUBERNETES&#xa;Kustomize + HPA" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF9900;fontColor=#ffffff;strokeColor=#FF9900;fontSize=9;fontStyle=1;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="280" y="710" width="120" height="35" as="geometry" />
+        <mxCell id="gw-cb" value="Circuit Breaker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;fontColor=#283593;strokeColor=#5C6BC0;fontSize=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="475" y="745" width="90" height="25" as="geometry" />
         </mxCell>
-        <mxCell id="deploy-aws" value="AWS&#xa;ECS Fargate + RDS + ALB" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C4FFF;fontColor=#ffffff;strokeColor=#8C4FFF;fontSize=9;fontStyle=1;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="460" y="710" width="160" height="35" as="geometry" />
+        <mxCell id="gw-retry" value="Retry + Backoff" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;fontColor=#283593;strokeColor=#5C6BC0;fontSize=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="575" y="745" width="90" height="25" as="geometry" />
         </mxCell>
-        <mxCell id="deploy-terraform" value="TERRAFORM&#xa;Infrastructure as Code" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#545B64;fontColor=#ffffff;strokeColor=#545B64;fontSize=9;fontStyle=1;arcSize=12;" vertex="1" parent="1">
-          <mxGeometry x="680" y="710" width="140" height="35" as="geometry" />
+        <mxCell id="gw-fallback" value="Auto Fallback" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;fontColor=#283593;strokeColor=#5C6BC0;fontSize=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="675" y="745" width="90" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="gw-cost" value="Cost Tracking" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8EAF6;fontColor=#283593;strokeColor=#5C6BC0;fontSize=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="600" y="700" width="85" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="gw-nemo" value="NeMo Guardrails" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#76B900;fontColor=#FFFFFF;strokeColor=none;fontSize=8;fontStyle=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="700" y="700" width="100" height="25" as="geometry" />
         </mxCell>
 
-        <!-- Arrows -->
-        <mxCell id="arrow1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;entryX=0;entryY=0.5;strokeColor=#232F3E;strokeWidth=2;" edge="1" parent="1" source="users-group" target="frontend-box">
+        <!-- ============ LLM PROVIDERS REGION ============ -->
+        <mxCell id="llm-region" value="LLM Providers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#545B64;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#545B64;arcSize=4;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="450" y="820" width="400" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="llm-ollama" value="Ollama&#xa;Llama 3&#xa;(FREE)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4CAF50;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontStyle=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="475" y="860" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="llm-openai" value="OpenAI&#xa;GPT-4" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#10A37F;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontStyle=0;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="570" y="860" width="75" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="llm-anthropic" value="Anthropic&#xa;Claude" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D4A574;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontStyle=0;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="660" y="860" width="75" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="llm-google" value="Google&#xa;Gemini" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4285F4;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontStyle=0;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="750" y="860" width="75" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ============ DATA LAYER REGION ============ -->
+        <mxCell id="data-region" value="Data Layer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#C925D1;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#C925D1;arcSize=4;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="60" y="440" width="320" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="db-postgres" value="PostgreSQL 16&#xa;+ pgvector" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.rds;" vertex="1" parent="1">
+          <mxGeometry x="90" y="490" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="db-redis" value="Redis 7&#xa;Cache + Rate Limit" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#C925D1;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=0;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elasticache;" vertex="1" parent="1">
+          <mxGeometry x="210" y="490" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="db-tables" value="Tables: users, sessions,&#xa;messages, documents,&#xa;chunks (vectors), audit_logs,&#xa;attack_logs, model_configs" style="text;html=1;align=left;verticalAlign=top;fontSize=8;fontColor=#666666;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="80" y="570" width="180" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="db-vector" value="pgvector&#xa;HNSW Index&#xa;768-dim embeddings" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1BEE7;fontColor=#4A148C;strokeColor=#CE93D8;fontSize=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="270" y="575" width="95" height="50" as="geometry" />
+        </mxCell>
+
+        <!-- ============ RAG PIPELINE REGION ============ -->
+        <mxCell id="rag-region" value="RAG Pipeline" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#1565C0;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#1565C0;arcSize=4;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="60" y="700" width="320" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="rag-upload" value="Upload&#xa;PDF/DOCX/TXT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;fontColor=#1565C0;strokeColor=#42A5F5;fontSize=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="75" y="740" width="75" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="rag-chunk" value="Chunk&#xa;(recursive)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;fontColor=#1565C0;strokeColor=#42A5F5;fontSize=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="160" y="740" width="65" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="rag-embed" value="Embed&#xa;(Ollama)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;fontColor=#1565C0;strokeColor=#42A5F5;fontSize=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="235" y="740" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="rag-store" value="Store&#xa;(pgvector)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;fontColor=#1565C0;strokeColor=#42A5F5;fontSize=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="305" y="740" width="60" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="rag-query" value="Query → Embed → Cosine Search → Context → LLM → Answer + Sources" style="text;html=1;align=center;fontSize=8;fontColor=#1565C0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="75" y="800" width="290" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ============ MONITORING REGION ============ -->
+        <mxCell id="monitoring-region" value="Observability" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#E7157B;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#E7157B;arcSize=4;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="920" y="100" width="440" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="mon-prometheus" value="Prometheus" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudwatch;" vertex="1" parent="1">
+          <mxGeometry x="960" y="145" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="mon-grafana" value="Grafana" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#E7157B;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.managed_grafana;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="145" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="mon-logs" value="Structured Logging&#xa;(structlog, JSON)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE4EC;fontColor=#AD1457;strokeColor=#EC407A;fontSize=8;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="155" width="110" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="mon-metrics" value="Metrics: request rate, latency p99,&#xa;blocked attacks, model usage, costs" style="text;html=1;align=left;fontSize=8;fontColor=#666666;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="960" y="210" width="250" height="25" as="geometry" />
+        </mxCell>
+
+        <!-- ============ CI/CD REGION ============ -->
+        <mxCell id="cicd-region" value="CI/CD Pipeline" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#232F3E;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#232F3E;arcSize=4;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="920" y="290" width="440" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-gh" value="GitHub Actions" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#24292E;fontColor=#FFFFFF;strokeColor=none;fontSize=9;fontStyle=1;arcSize=8;" vertex="1" parent="1">
+          <mxGeometry x="950" y="325" width="100" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cicd-flow" value="Lint → Test → Build Docker → Push ECR → Deploy ECS → Smoke Test" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;fontColor=#333333;strokeColor=#DDDDDD;fontSize=8;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1065" y="325" width="275" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ============ INFRASTRUCTURE REGION ============ -->
+        <mxCell id="infra-region" value="Infrastructure &amp; Deployment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#232F3E;strokeWidth=2;dashed=1;verticalAlign=top;fontStyle=1;fontSize=11;fontColor=#232F3E;arcSize=4;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="920" y="420" width="440" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="infra-docker" value="Docker&#xa;Compose" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#ED7100;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ecs;" vertex="1" parent="1">
+          <mxGeometry x="955" y="470" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="infra-k8s" value="Kubernetes&#xa;+ Kustomize" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#FF9900;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.elastic_kubernetes_service;" vertex="1" parent="1">
+          <mxGeometry x="1070" y="470" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="infra-terraform" value="Terraform&#xa;(AWS IaC)" style="outlineConnect=0;fontColor=#232F3E;gradientColor=none;fillColor=#7B42BC;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=1;fontSize=9;fontStyle=1;aspect=fixed;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.cloudformation;" vertex="1" parent="1">
+          <mxGeometry x="1185" y="470" width="48" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="infra-aws" value="AWS: VPC • ECS Fargate • RDS • ALB • ECR • CloudWatch" style="text;html=1;align=left;fontSize=8;fontColor=#666666;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="950" y="560" width="350" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="infra-k8s-detail" value="K8s: HPA (2→10 pods) • Ingress TLS • StatefulSet • NetworkPolicy" style="text;html=1;align=left;fontSize=8;fontColor=#666666;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry x="950" y="580" width="350" height="20" as="geometry" />
+        </mxCell>
+
+        <!-- ============ ARROWS / CONNECTIONS ============ -->
+        <!-- Users → ALB -->
+        <mxCell id="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#232F3E;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="users-region" target="alb">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="arrow2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#FF9900;strokeWidth=2;" edge="1" parent="1" source="frontend-box" target="backend-box">
+        <!-- ALB → Frontend -->
+        <mxCell id="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#FF9900;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="alb" target="frontend-region">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="arrow3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#3F8624;strokeWidth=2;" edge="1" parent="1" source="backend-box" target="security-box">
+        <!-- Frontend → Backend -->
+        <mxCell id="a3" value="REST + WS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#3F8624;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=8;fontColor=#3F8624;labelBackgroundColor=#F5F5F5;" edge="1" parent="1" source="frontend-region" target="backend-region">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="arrow4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#DD3522;strokeWidth=2;" edge="1" parent="1" source="security-box" target="gateway-box">
+        <!-- Backend → Security -->
+        <mxCell id="a4" value="analyze" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#DD3522;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=8;fontColor=#DD3522;labelBackgroundColor=#F5F5F5;" edge="1" parent="1" source="backend-region" target="security-region">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="arrow5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#8C4FFF;strokeWidth=2;" edge="1" parent="1" source="gateway-box" target="llm-group">
+        <!-- Security → Gateway -->
+        <mxCell id="a5" value="if allowed" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#8C4FFF;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=8;fontColor=#8C4FFF;labelBackgroundColor=#F5F5F5;" edge="1" parent="1" source="security-region" target="gateway-region">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="arrow6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=0.5;entryX=0.5;entryY=0;strokeColor=#C925D1;strokeWidth=1.5;dashed=1;" edge="1" parent="1" source="backend-box" target="postgres">
+        <!-- Gateway → LLMs -->
+        <mxCell id="a6" value="route" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#545B64;strokeWidth=2;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=8;fontColor=#545B64;labelBackgroundColor=#F5F5F5;" edge="1" parent="1" source="gateway-region" target="llm-region">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="arrow7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=0;exitY=0.7;entryX=0.5;entryY=0;strokeColor=#C925D1;strokeWidth=1.5;dashed=1;" edge="1" parent="1" source="backend-box" target="redis">
+        <!-- Backend → Data (PostgreSQL) -->
+        <mxCell id="a7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#C925D1;strokeWidth=1.5;dashed=1;exitX=0;exitY=0.5;entryX=1;entryY=0.3;" edge="1" parent="1" source="backend-region" target="data-region">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="arrow8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#1061B0;strokeWidth=2;" edge="1" parent="1" source="security-box" target="rag-box">
+        <!-- Backend → RAG -->
+        <mxCell id="a8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#1565C0;strokeWidth=1.5;dashed=1;exitX=0;exitY=0.8;entryX=1;entryY=0.3;" edge="1" parent="1" source="backend-region" target="rag-region">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Monitoring → Backend -->
+        <mxCell id="a9" value="/metrics" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#E7157B;strokeWidth=1.5;dashed=1;exitX=0;exitY=0.5;entryX=1;entryY=0.2;fontSize=8;fontColor=#E7157B;" edge="1" parent="1" source="monitoring-region" target="backend-region">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- RAG arrows -->
+        <mxCell id="a10" style="edgeStyle=none;rounded=0;strokeColor=#42A5F5;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="rag-upload" target="rag-chunk">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a11" style="edgeStyle=none;rounded=0;strokeColor=#42A5F5;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="rag-chunk" target="rag-embed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a12" style="edgeStyle=none;rounded=0;strokeColor=#42A5F5;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="rag-embed" target="rag-store">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
