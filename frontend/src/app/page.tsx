@@ -219,7 +219,7 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="border-t border-white/5 py-8">
         <div className="mx-auto max-w-6xl px-6 flex items-center justify-between text-xs text-zinc-500">
-          <span>© 2025 SentinelAI. MIT License.</span>
+          <span>© 2025 SentinelAI</span>
           <a
             href="https://github.com/kirtan0515/SentinelAI"
             target="_blank"
