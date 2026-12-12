@@ -3,9 +3,11 @@ Application configuration using Pydantic Settings.
 All configuration is loaded from environment variables.
 """
 
-from typing import List
+import json
+from typing import Annotated, List
 
-from pydantic_settings import BaseSettings
+from pydantic import field_validator
+from pydantic_settings import BaseSettings, NoDecode
 
 
 class Settings(BaseSettings):
@@ -20,7 +22,8 @@ class Settings(BaseSettings):
     # Server
     BACKEND_HOST: str = "0.0.0.0"
     BACKEND_PORT: int = 8000
-    CORS_ORIGINS: List[str] = ["http://localhost:3000"]
+    # Accepts a JSON list or a comma-separated string.
+    CORS_ORIGINS: Annotated[List[str], NoDecode] = ["http://localhost:3000"]
 
     # Database
     DATABASE_URL: str = "postgresql+asyncpg://sentinelai:sentinelai@localhost:5432/sentinelai"
@@ -56,6 +59,16 @@ class Settings(BaseSettings):
     # Rate Limiting
     RATE_LIMIT_PER_MINUTE: int = 60
     RATE_LIMIT_PER_HOUR: int = 1000
+
+    @field_validator("CORS_ORIGINS", mode="before")
+    @classmethod
+    def _parse_cors_origins(cls, value):
+        if isinstance(value, str):
+            value = value.strip()
+            if value.startswith("["):
+                return json.loads(value)
+            return [item.strip().rstrip("/") for item in value.split(",") if item.strip()]
+        return value
 
     class Config:
         env_file = ".env"
