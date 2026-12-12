@@ -60,6 +60,19 @@ class Settings(BaseSettings):
     RATE_LIMIT_PER_MINUTE: int = 60
     RATE_LIMIT_PER_HOUR: int = 1000
 
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def _normalize_database_url(cls, value):
+        """Accept plain postgres:// URLs (as given by hosts) and make them asyncpg-ready."""
+        if not isinstance(value, str):
+            return value
+        value = value.strip()
+        for prefix in ("postgres://", "postgresql://"):
+            if value.startswith(prefix):
+                value = "postgresql+asyncpg://" + value[len(prefix) :]
+        # asyncpg uses "ssl=", not libpq's "sslmode="
+        return value.replace("sslmode=", "ssl=")
+
     @field_validator("CORS_ORIGINS", mode="before")
     @classmethod
     def _parse_cors_origins(cls, value):
