@@ -24,6 +24,10 @@ class OpenAIProvider(BaseProvider):
     def provider_name(self) -> str:
         return "openai"
 
+    def _extra_body(self, model: str) -> dict:
+        """Provider-specific request fields. Subclasses can override."""
+        return {}
+
     def _get_client(self):
         """Lazy-initialize the OpenAI client."""
         if self._client is None:
@@ -55,6 +59,7 @@ class OpenAIProvider(BaseProvider):
                 max_tokens=max_tokens,
                 temperature=temperature,
                 top_p=top_p,
+                **({"extra_body": extra} if (extra := self._extra_body(model)) else {}),
             )
 
             latency = (time.time() - start) * 1000

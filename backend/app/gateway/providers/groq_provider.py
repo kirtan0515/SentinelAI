@@ -17,6 +17,12 @@ class GroqProvider(OpenAIProvider):
     def provider_name(self) -> str:
         return "groq"
 
+    def _extra_body(self, model: str) -> dict:
+        """Keep gpt-oss reasoning short so replies use fewer tokens."""
+        if model.startswith("openai/gpt-oss"):
+            return {"reasoning_effort": settings.GROQ_REASONING_EFFORT}
+        return {}
+
     def _get_client(self):
         """Lazy-initialize the OpenAI-compatible client pointed at Groq."""
         if self._client is None:

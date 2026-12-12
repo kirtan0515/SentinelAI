@@ -53,6 +53,10 @@ class Settings(BaseSettings):
     GROQ_API_KEY: str = ""
     GROQ_BASE_URL: str = "https://api.groq.com/openai/v1"
     DEFAULT_MODEL: str = "llama3"
+    # Cap on tokens generated per reply (reasoning tokens count too on gpt-oss models)
+    MAX_OUTPUT_TOKENS: int = 4096
+    # "low", "medium" or "high" for Groq gpt-oss models. Lower uses fewer tokens.
+    GROQ_REASONING_EFFORT: str = "low"
     OLLAMA_HOST: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "llama3"
 
