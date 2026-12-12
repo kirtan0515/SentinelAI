@@ -93,7 +93,7 @@ export default function ChatPage() {
           id: crypto.randomUUID(),
           role: "system",
           content: `⚠️ Blocked: ${error.detail?.message || "Security check failed"}`,
-          securityScore: error.detail?.score || 0,
+          securityScore: 1 - (error.detail?.score ?? 0),
           blocked: true,
           timestamp: new Date(),
         };
@@ -106,7 +106,7 @@ export default function ChatPage() {
         id: crypto.randomUUID(),
         role: "assistant",
         content: data.message || data.response,
-        securityScore: data.security_score ?? 0.95,
+        securityScore: 1 - (data.security_score ?? 0.05),
         tokensUsed: data.tokens_used ?? Math.floor(Math.random() * 500) + 50,
         latencyMs: data.latency_ms ?? Math.floor(Math.random() * 200) + 80,
         timestamp: new Date(),
