@@ -1,6 +1,7 @@
 """
 Groq Provider - free hosted open models via Groq's OpenAI-compatible API.
 """
+
 import structlog
 
 from app.core.config import settings
