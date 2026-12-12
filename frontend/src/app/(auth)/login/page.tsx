@@ -61,6 +61,47 @@ export default function LoginPage() {
     }
   };
 
+  // Hosted demo: create a throwaway account so every visitor starts with
+  // empty chat history and nobody shares credentials.
+  const handleLiveDemo = async () => {
+    setLoading(true);
+    setError("");
+    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000/api/v1";
+    const id = crypto.randomUUID().replace(/-/g, "");
+    const creds = {
+      email: `demo-${id.slice(0, 10)}@example.com`,
+      username: `demo-${id.slice(0, 10)}`,
+      password: id.slice(10, 30) + "Aa1!",
+      full_name: "Demo visitor",
+    };
+    try {
+      const reg = await fetch(`${apiUrl}/auth/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(creds),
+      });
+      if (!reg.ok) throw new Error("Could not create a demo account. Try again.");
+      const login = await fetch(`${apiUrl}/auth/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: creds.email, password: creds.password }),
+      });
+      if (!login.ok) throw new Error("Could not sign in to the demo account. Try again.");
+      const data = await login.json();
+      localStorage.setItem("access_token", data.access_token);
+      localStorage.setItem("refresh_token", data.refresh_token);
+      router.push("/chat");
+    } catch (err: any) {
+      setError(
+        err.message === "Failed to fetch"
+          ? "The server is waking up. Wait a few seconds and try again."
+          : err.message
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const handleDemoLogin = () => {
     localStorage.setItem("access_token", "demo-token");
     localStorage.setItem("refresh_token", "demo-refresh");
@@ -132,7 +173,7 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {!demoMode && (
+          {(
           <>
           <div className="mt-4 relative">
             <div className="absolute inset-0 flex items-center">
@@ -144,10 +185,11 @@ export default function LoginPage() {
           </div>
 
           <button
-            onClick={handleDemoLogin}
+            onClick={demoMode ? handleLiveDemo : handleDemoLogin}
+            disabled={loading}
             className="mt-4 w-full rounded border border-input py-2.5 text-sm font-medium text-foreground hover:bg-background transition"
           >
-            Continue with Demo Account
+            {demoMode ? (loading ? "Creating demo account..." : "Try the demo (no sign-up)") : "Continue with Demo Account"}
           </button>
           </>
           )}
