@@ -15,6 +15,8 @@ services:
         value: "false"
       - key: DEFAULT_MODEL
         value: openai/gpt-oss-20b
+      - key: MAX_OUTPUT_TOKENS
+        value: "700"
       - key: SECRET_KEY
         generateValue: true
       - key: JWT_SECRET_KEY

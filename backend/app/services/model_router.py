@@ -8,6 +8,7 @@ to the production gateway router under app/gateway/.
 from typing import Optional
 from uuid import UUID
 
+from app.core.config import settings
 from app.gateway.models import ChatMessage, GatewayRequest, MessageRole
 from app.gateway.router import GatewayRouter
 
@@ -62,7 +63,11 @@ class ModelRouter:
         messages.append(ChatMessage(role=MessageRole.USER, content=message))
 
         # Route through gateway
-        request = GatewayRequest(model=model, messages=messages)
+        request = GatewayRequest(
+            model=model,
+            messages=messages,
+            max_tokens=settings.MAX_OUTPUT_TOKENS,
+        )
         response = await self._gateway.route(request)
 
         # Convert to legacy dict format
