@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { DemoButton } from "@/components/demo-button";
 
 const GITHUB = "https://github.com/kirtan0515/SentinelAI";
 
@@ -67,18 +68,16 @@ export default function LandingPage() {
               data before it reaches the model, then logs what it decided and why.
             </p>
             <div className="mt-8 flex items-center gap-4 text-sm">
-              <Link
-                href="/login"
-                className="rounded bg-primary px-4 py-2 text-primary-foreground hover:opacity-90"
-              >
-                Try it
+              <DemoButton className="rounded bg-primary px-4 py-2 text-primary-foreground hover:opacity-90 disabled:opacity-60" />
+              <Link href="/login" className="underline underline-offset-4 hover:no-underline">
+                Sign in
               </Link>
               <a href={GITHUB} className="underline underline-offset-4 hover:no-underline">
                 Read the code
               </a>
             </div>
             <p className="mt-6 text-sm text-muted-foreground">
-              A personal project. Chat runs on a free hosted open model, so replies
+              No sign-up needed: the demo button creates a temporary account with empty history. A personal project. Chat runs on a free hosted open model, so replies
               are slow at times and the first load can take half a minute.
             </p>
           </div>
