@@ -53,9 +53,19 @@ Open http://localhost:3000. Register, login, chat. The security engine runs on e
 
 **Frontend:** Next.js 14, TypeScript, Tailwind, Recharts, Zustand
 
-**AI:** Ollama (Llama 3 for chat, nomic-embed-text for RAG). Optionally supports OpenAI/Anthropic/Google if you add API keys.
+**AI:** Ollama locally (Llama 3 for chat, nomic-embed-text for RAG), or Groq's free hosted Llama models for the online demo. OpenAI, Anthropic and Google work if you add API keys.
 
 **Infra:** Docker Compose (local), Kubernetes manifests + Terraform modules (prod), GitHub Actions CI/CD
+
+## Free hosted demo
+
+The online demo runs entirely on free tiers: Vercel (frontend), Render (backend), Supabase (Postgres with pgvector), Upstash (Redis) and Groq (Llama 3.1 chat). Step-by-step setup is in [docs/DEPLOY-FREE.md](docs/DEPLOY-FREE.md).
+
+Notes for the hosted version:
+- Set `NEXT_PUBLIC_DEMO_MODE=true` on the frontend. It hides the Documents page and RAG toggle, which need an embeddings service, and makes Groq the default model.
+- Render's free tier sleeps when idle, so the first request can take about 30 seconds.
+
+To use Groq locally, set `GROQ_API_KEY` and `DEFAULT_MODEL=llama-3.1-8b-instant` in `backend/.env`.
 
 ## Project structure
 
@@ -81,7 +91,7 @@ See [docs/architecture/DIAGRAM.md](docs/architecture/DIAGRAM.md) for full diagra
 
 ## Status
 
-Working locally with Docker + Ollama. Security engine is the most complete part — the detection pipeline, scoring system, and response filter are fully implemented and tested. Dashboard shows mock data for now (wiring up real-time stats from audit logs is next).
+Working locally with Docker + Ollama, and deployable on free tiers with Groq. Security engine is the most complete part — the detection pipeline, scoring system, and response filter are fully implemented and tested. Dashboard shows mock data for now (wiring up real-time stats from audit logs is next).
 
 ## License
 

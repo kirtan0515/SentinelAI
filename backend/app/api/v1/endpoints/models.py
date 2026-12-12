@@ -58,6 +58,12 @@ async def list_providers(
                 "status": health.get("google", "unknown"),
             },
             {
+                "id": "groq",
+                "name": "Groq (Free)",
+                "models": ["llama-3.1-8b-instant", "llama-3.3-70b-versatile"],
+                "status": health.get("groq", "unknown"),
+            },
+            {
                 "id": "ollama",
                 "name": "Ollama (Local)",
                 "models": ["llama2", "llama3", "mistral", "codellama"],

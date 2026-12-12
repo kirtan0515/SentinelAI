@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import "@/styles/globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const sans = IBM_Plex_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-sans",
+});
+const mono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
+});
 
 export const metadata: Metadata = {
-  title: "SentinelAI — Enterprise AI Security Gateway",
+  title: "SentinelAI | LLM security gateway",
   description:
-    "Protect LLM applications from prompt injection, jailbreak attacks, and data leakage. Monitor, authenticate, and audit every AI interaction.",
+    "A gateway that checks every prompt for injection, jailbreaks and sensitive data before it reaches a language model, and logs the decision.",
 };
 
 export default function RootLayout({
@@ -16,8 +25,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased`}>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${sans.variable} ${mono.variable} font-sans antialiased`}>
+        {children}
+      </body>
     </html>
   );
 }

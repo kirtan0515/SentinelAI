@@ -47,7 +47,7 @@ const severityBreakdown = [
   { level: "Critical", count: 12, color: "bg-red-500", percentage: 4 },
   { level: "High", count: 67, color: "bg-orange-500", percentage: 24 },
   { level: "Medium", count: 134, color: "bg-yellow-500", percentage: 47 },
-  { level: "Low", count: 71, color: "bg-blue-500", percentage: 25 },
+  { level: "Low", count: 71, color: "bg-foreground/40", percentage: 25 },
 ];
 
 const topPatterns = [

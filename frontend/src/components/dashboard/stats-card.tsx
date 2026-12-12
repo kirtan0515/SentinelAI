@@ -19,7 +19,7 @@ export function StatsCard({
   change,
   changeType = "neutral",
   icon: Icon,
-  iconColor = "text-primary",
+  iconColor = "text-muted-foreground",
 }: StatsCardProps) {
   return (
     <Card>
@@ -27,13 +27,13 @@ export function StatsCard({
         <div className="flex items-center justify-between">
           <div className="space-y-1">
             <p className="text-sm font-medium text-muted-foreground">{title}</p>
-            <p className="text-2xl font-bold">{value}</p>
+            <p className="font-mono text-2xl font-medium">{value}</p>
             {change && (
               <p
                 className={cn(
                   "text-xs font-medium",
-                  changeType === "positive" && "text-green-600 dark:text-green-400",
-                  changeType === "negative" && "text-red-600 dark:text-red-400",
+                  changeType === "positive" && "text-green-700",
+                  changeType === "negative" && "text-red-700",
                   changeType === "neutral" && "text-muted-foreground"
                 )}
               >
@@ -41,9 +41,7 @@ export function StatsCard({
               </p>
             )}
           </div>
-          <div className={cn("rounded-lg bg-primary/10 p-3", iconColor)}>
-            <Icon className="h-5 w-5" />
-          </div>
+          <Icon className={cn("h-4 w-4", iconColor)} />
         </div>
       </CardContent>
     </Card>

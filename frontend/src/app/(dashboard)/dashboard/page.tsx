@@ -8,20 +8,20 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 const modelUsage = [
-  { name: "GPT-4", requests: 4523, percentage: 42, color: "bg-blue-500" },
-  { name: "Claude 3 Sonnet", requests: 2871, percentage: 27, color: "bg-purple-500" },
-  { name: "GPT-3.5 Turbo", requests: 1854, percentage: 17, color: "bg-green-500" },
-  { name: "Gemini Pro", requests: 956, percentage: 9, color: "bg-yellow-500" },
-  { name: "Llama 2 (Local)", requests: 534, percentage: 5, color: "bg-orange-500" },
+  { name: "GPT-4", requests: 4523, percentage: 42, color: "bg-foreground" },
+  { name: "Claude 3 Sonnet", requests: 2871, percentage: 27, color: "bg-foreground/75" },
+  { name: "GPT-3.5 Turbo", requests: 1854, percentage: 17, color: "bg-foreground/55" },
+  { name: "Gemini Pro", requests: 956, percentage: 9, color: "bg-foreground/40" },
+  { name: "Llama 2 (Local)", requests: 534, percentage: 5, color: "bg-foreground/25" },
 ];
 
 export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-bold">Dashboard</h1>
+        <h1 className="text-2xl font-semibold">Dashboard</h1>
         <p className="mt-1 text-muted-foreground">
-          Monitor your AI security posture in real time.
+          Sample data. Live stats from the audit log are not wired up yet.
         </p>
       </div>
 
@@ -40,7 +40,7 @@ export default function DashboardPage() {
           change="+5.2% from last week"
           changeType="negative"
           icon={ShieldAlert}
-          iconColor="text-red-500"
+          iconColor="text-red-700"
         />
         <StatsCard
           title="Active Models"
@@ -48,7 +48,6 @@ export default function DashboardPage() {
           change="All healthy"
           changeType="positive"
           icon={Cpu}
-          iconColor="text-purple-500"
         />
         <StatsCard
           title="Avg Latency"
@@ -56,7 +55,6 @@ export default function DashboardPage() {
           change="-8ms from last week"
           changeType="positive"
           icon={Timer}
-          iconColor="text-green-500"
         />
       </div>
 
@@ -78,9 +76,9 @@ export default function DashboardPage() {
                       {model.requests.toLocaleString()}
                     </span>
                   </div>
-                  <div className="h-2 w-full rounded-full bg-secondary">
+                  <div className="h-1.5 w-full bg-secondary">
                     <div
-                      className={`h-2 rounded-full ${model.color}`}
+                      className={`h-1.5 ${model.color}`}
                       style={{ width: `${model.percentage}%` }}
                     />
                   </div>
@@ -88,7 +86,7 @@ export default function DashboardPage() {
               ))}
             </div>
             <div className="mt-4 flex items-center gap-2 rounded-md bg-muted/50 p-3">
-              <TrendingUp className="h-4 w-4 text-green-500" />
+              <TrendingUp className="h-4 w-4 text-muted-foreground" />
               <span className="text-xs text-muted-foreground">
                 Total: 10,738 requests this week
               </span>
@@ -115,7 +113,7 @@ export default function DashboardPage() {
             </div>
             <div className="mt-4 flex items-center gap-2 rounded-md bg-yellow-500/10 p-3">
               <Zap className="h-4 w-4 text-yellow-600" />
-              <span className="text-xs text-yellow-700 dark:text-yellow-400">
+              <span className="text-xs text-yellow-800">
                 NeMo Guardrails experiencing higher latency than normal
               </span>
             </div>

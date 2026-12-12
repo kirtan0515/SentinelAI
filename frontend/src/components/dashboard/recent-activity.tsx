@@ -65,10 +65,10 @@ const mockActivity: ActivityItem[] = [
 ];
 
 const typeConfig = {
-  allowed: { icon: CheckCircle, color: "text-green-600 dark:text-green-400", badge: "success" as const },
-  blocked: { icon: XCircle, color: "text-red-600 dark:text-red-400", badge: "danger" as const },
-  flagged: { icon: AlertTriangle, color: "text-yellow-600 dark:text-yellow-400", badge: "warning" as const },
-  info: { icon: Shield, color: "text-blue-600 dark:text-blue-400", badge: "default" as const },
+  allowed: { icon: CheckCircle, color: "text-green-600", badge: "success" as const },
+  blocked: { icon: XCircle, color: "text-red-600", badge: "danger" as const },
+  flagged: { icon: AlertTriangle, color: "text-yellow-600", badge: "warning" as const },
+  info: { icon: Shield, color: "text-foreground", badge: "default" as const },
 };
 
 export function RecentActivity() {

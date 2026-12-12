@@ -19,6 +19,7 @@ class Provider(str, Enum):
     ANTHROPIC = "anthropic"
     GOOGLE = "google"
     OLLAMA = "ollama"
+    GROQ = "groq"
 
 
 class MessageRole(str, Enum):
@@ -214,5 +215,20 @@ SUPPORTED_MODELS: Dict[str, ModelInfo] = {
         max_tokens=4096,
         max_context_window=8192,
         is_local=True,
+    ),
+    # Groq (free hosted Llama, OpenAI-compatible API)
+    "llama-3.1-8b-instant": ModelInfo(
+        id="llama-3.1-8b-instant",
+        provider=Provider.GROQ,
+        display_name="Llama 3.1 8B (Groq, Free)",
+        max_tokens=4096,
+        max_context_window=131072,
+    ),
+    "llama-3.3-70b-versatile": ModelInfo(
+        id="llama-3.3-70b-versatile",
+        provider=Provider.GROQ,
+        display_name="Llama 3.3 70B (Groq, Free)",
+        max_tokens=4096,
+        max_context_window=131072,
     ),
 }

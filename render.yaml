@@ -1,0 +1,29 @@
+# Render Blueprint: free-tier backend for the hosted demo.
+# Secrets marked sync:false are entered in the Render dashboard.
+services:
+  - type: web
+    name: sentinelai-backend
+    runtime: docker
+    plan: free
+    dockerContext: ./backend
+    dockerfilePath: ./backend/Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: DEFAULT_MODEL
+        value: llama-3.1-8b-instant
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

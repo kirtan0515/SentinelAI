@@ -47,6 +47,9 @@ class Settings(BaseSettings):
     ANTHROPIC_MODEL: str = "claude-3-sonnet-20240229"
     GOOGLE_API_KEY: str = ""
     GEMINI_MODEL: str = "gemini-pro"
+    GROQ_API_KEY: str = ""
+    GROQ_BASE_URL: str = "https://api.groq.com/openai/v1"
+    DEFAULT_MODEL: str = "llama3"
     OLLAMA_HOST: str = "http://localhost:11434"
     OLLAMA_MODEL: str = "llama3"
 
