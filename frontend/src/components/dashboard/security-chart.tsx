@@ -40,27 +40,27 @@ export function SecurityChart() {
             <AreaChart data={mockData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
               <defs>
                 <linearGradient id="colorRequests" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(221, 83%, 53%)" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="hsl(221, 83%, 53%)" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(220, 18%, 14%)" stopOpacity={0.08} />
+                  <stop offset="95%" stopColor="hsl(220, 18%, 14%)" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="colorBlocked" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(0, 84%, 60%)" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="hsl(0, 84%, 60%)" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(8, 68%, 42%)" stopOpacity={0.08} />
+                  <stop offset="95%" stopColor="hsl(8, 68%, 42%)" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="colorThreats" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="hsl(38, 92%, 50%)" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="hsl(38, 92%, 50%)" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(165, 45%, 28%)" stopOpacity={0.08} />
+                  <stop offset="95%" stopColor="hsl(165, 45%, 28%)" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" className="stroke-border" />
               <XAxis
                 dataKey="date"
                 className="text-xs"
-                tick={{ fill: "hsl(215, 16%, 47%)", fontSize: 12 }}
+                tick={{ fill: "hsl(220, 8%, 40%)", fontSize: 12 }}
               />
               <YAxis
                 className="text-xs"
-                tick={{ fill: "hsl(215, 16%, 47%)", fontSize: 12 }}
+                tick={{ fill: "hsl(220, 8%, 40%)", fontSize: 12 }}
               />
               <Tooltip
                 contentStyle={{
@@ -73,7 +73,7 @@ export function SecurityChart() {
               <Area
                 type="monotone"
                 dataKey="requests"
-                stroke="hsl(221, 83%, 53%)"
+                stroke="hsl(220, 18%, 14%)"
                 fillOpacity={1}
                 fill="url(#colorRequests)"
                 name="Total Requests"
@@ -81,7 +81,7 @@ export function SecurityChart() {
               <Area
                 type="monotone"
                 dataKey="blocked"
-                stroke="hsl(0, 84%, 60%)"
+                stroke="hsl(8, 68%, 42%)"
                 fillOpacity={1}
                 fill="url(#colorBlocked)"
                 name="Blocked"
@@ -89,7 +89,7 @@ export function SecurityChart() {
               <Area
                 type="monotone"
                 dataKey="threats"
-                stroke="hsl(38, 92%, 50%)"
+                stroke="hsl(165, 45%, 28%)"
                 fillOpacity={1}
                 fill="url(#colorThreats)"
                 name="Threats Detected"

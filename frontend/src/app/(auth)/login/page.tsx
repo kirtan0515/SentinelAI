@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Shield } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
+  const demoMode = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -38,7 +38,7 @@ export default function LoginPage() {
       router.push("/dashboard");
     } catch (err: any) {
       // If backend is not running, allow demo mode
-      if (err.message === "Failed to fetch" || err.message.includes("NetworkError")) {
+      if (!demoMode && (err.message === "Failed to fetch" || err.message.includes("NetworkError"))) {
         // Demo mode — simulate login
         localStorage.setItem("access_token", "demo-token");
         localStorage.setItem("refresh_token", "demo-refresh");
@@ -78,30 +78,25 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0a0a0f] px-4">
+    <div className="min-h-screen flex items-center justify-center bg-background px-4">
       <div className="w-full max-w-sm">
         {/* Logo */}
-        <div className="text-center mb-8">
-          <Link href="/" className="inline-flex items-center gap-2.5">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-violet-600">
-              <Shield className="h-5 w-5 text-white" />
-            </div>
-            <span className="text-xl font-semibold text-white tracking-tight">SentinelAI</span>
-          </Link>
-          <p className="mt-3 text-sm text-zinc-500">Sign in to your security dashboard</p>
+        <div className="mb-8">
+          <Link href="/" className="text-xl font-semibold tracking-tight">SentinelAI</Link>
+          <p className="mt-3 text-sm text-muted-foreground">Sign in to continue</p>
         </div>
 
         {/* Form */}
-        <div className="rounded-xl border border-white/10 bg-white/[0.02] p-6">
+        <div className="rounded border border-input bg-card p-6">
           {error && (
-            <div className="mb-4 rounded-lg bg-red-500/10 border border-red-500/20 px-4 py-3 text-sm text-red-400">
+            <div className="mb-4 rounded bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800">
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-zinc-300 mb-1.5">
+              <label htmlFor="email" className="block text-sm font-medium text-foreground mb-1.5">
                 Email
               </label>
               <input
@@ -110,12 +105,12 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@sentinelai.io"
-                className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition"
+                className="w-full rounded border border-input bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring/40 focus:border-ring transition"
               />
             </div>
 
             <div>
-              <label htmlFor="password" className="block text-sm font-medium text-zinc-300 mb-1.5">
+              <label htmlFor="password" className="block text-sm font-medium text-foreground mb-1.5">
                 Password
               </label>
               <input
@@ -124,39 +119,43 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full rounded-lg border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 transition"
+                className="w-full rounded border border-input bg-background px-4 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring/40 focus:border-ring transition"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-lg bg-white py-2.5 text-sm font-medium text-black hover:bg-zinc-200 disabled:opacity-50 transition"
+              className="w-full rounded bg-primary py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90 disabled:opacity-50 transition"
             >
               {loading ? "Signing in..." : "Sign In"}
             </button>
           </form>
 
+          {!demoMode && (
+          <>
           <div className="mt-4 relative">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-white/5" />
+              <div className="w-full border-t border-border" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="bg-[#0a0a0f] px-3 text-zinc-600">or</span>
+              <span className="bg-background px-3 text-muted-foreground">or</span>
             </div>
           </div>
 
           <button
             onClick={handleDemoLogin}
-            className="mt-4 w-full rounded-lg border border-white/10 py-2.5 text-sm font-medium text-zinc-300 hover:bg-white/5 transition"
+            className="mt-4 w-full rounded border border-input py-2.5 text-sm font-medium text-foreground hover:bg-background transition"
           >
             Continue with Demo Account
           </button>
+          </>
+          )}
         </div>
 
-        <p className="mt-6 text-center text-sm text-zinc-600">
+        <p className="mt-6 text-center text-sm text-muted-foreground">
           Don&apos;t have an account?{" "}
-          <Link href="/register" className="text-blue-400 hover:text-blue-300 transition">
+          <Link href="/register" className="underline underline-offset-4 hover:no-underline">
             Sign up
           </Link>
         </p>

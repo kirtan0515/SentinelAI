@@ -8,6 +8,7 @@ from app.gateway.providers.openai_provider import OpenAIProvider
 from app.gateway.providers.anthropic_provider import AnthropicProvider
 from app.gateway.providers.google_provider import GoogleProvider
 from app.gateway.providers.ollama_provider import OllamaProvider
+from app.gateway.providers.groq_provider import GroqProvider
 
 __all__ = [
     "BaseProvider",
@@ -15,4 +16,5 @@ __all__ = [
     "AnthropicProvider",
     "GoogleProvider",
     "OllamaProvider",
+    "GroqProvider",
 ]

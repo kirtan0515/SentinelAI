@@ -19,6 +19,7 @@ from app.gateway.models import (
 from app.gateway.providers.anthropic_provider import AnthropicProvider
 from app.gateway.providers.base import BaseProvider
 from app.gateway.providers.google_provider import GoogleProvider
+from app.gateway.providers.groq_provider import GroqProvider
 from app.gateway.providers.ollama_provider import OllamaProvider
 from app.gateway.providers.openai_provider import OpenAIProvider
 
@@ -38,6 +39,8 @@ FALLBACK_CHAINS: Dict[str, List[str]] = {
     "mistral": ["llama2", "llama3"],
     "codellama": ["llama2", "mistral"],
     "llama3": ["llama2", "mistral"],
+    "llama-3.1-8b-instant": ["llama-3.3-70b-versatile"],
+    "llama-3.3-70b-versatile": ["llama-3.1-8b-instant"],
 }
 
 
@@ -56,6 +59,7 @@ class GatewayRouter:
             "anthropic": AnthropicProvider(),
             "google": GoogleProvider(),
             "ollama": OllamaProvider(),
+            "groq": GroqProvider(),
         }
 
         # Circuit breaker

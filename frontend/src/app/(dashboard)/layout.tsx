@@ -15,12 +15,13 @@ import {
   Menu,
   X,
   ChevronDown,
-  Bell,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/lib/auth";
 
-const navItems = [
+const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
+
+const allNavItems = [
   { href: "/dashboard", label: "Dashboard", icon: BarChart3 },
   { href: "/chat", label: "AI Chat", icon: MessageSquare },
   { href: "/documents", label: "Documents", icon: FileText },
@@ -29,6 +30,11 @@ const navItems = [
   { href: "/admin", label: "Admin", icon: Users },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
+
+// The hosted demo has no embeddings service, so hide the RAG documents page.
+const navItems = DEMO_MODE
+  ? allNavItems.filter((item) => item.href !== "/documents")
+  : allNavItems;
 
 export default function DashboardLayout({
   children,
@@ -45,7 +51,7 @@ export default function DashboardLayout({
       {/* Mobile overlay */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          className="fixed inset-0 z-40 bg-black/40 lg:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
@@ -59,10 +65,8 @@ export default function DashboardLayout({
       >
         <div className="flex h-16 items-center justify-between border-b border-border px-6">
           <Link href="/dashboard" className="flex items-center gap-2">
-            <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-              <Shield className="h-4 w-4 text-primary-foreground" />
-            </div>
-            <span className="font-bold text-lg">SentinelAI</span>
+            <Shield className="h-5 w-5" />
+            <span className="font-semibold tracking-tight">SentinelAI</span>
           </Link>
           <button
             onClick={() => setSidebarOpen(false)}
@@ -83,9 +87,9 @@ export default function DashboardLayout({
                   href={item.href}
                   onClick={() => setSidebarOpen(false)}
                   className={cn(
-                    "flex items-center gap-3 rounded-md px-3 py-2.5 text-sm font-medium transition-colors",
+                    "flex items-center gap-3 rounded px-3 py-2 text-sm transition-colors",
                     isActive
-                      ? "bg-primary/10 text-primary"
+                      ? "bg-accent font-medium text-foreground"
                       : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   )}
                 >
@@ -99,8 +103,8 @@ export default function DashboardLayout({
           {/* User section at bottom */}
           <div className="border-t border-border p-4">
             <div className="flex items-center gap-3 rounded-md px-3 py-2">
-              <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center shrink-0">
-                <span className="text-xs font-semibold text-primary">
+              <div className="h-8 w-8 rounded bg-secondary flex items-center justify-center shrink-0">
+                <span className="text-xs font-semibold text-foreground">
                   {user?.full_name?.charAt(0) || user?.username?.charAt(0)?.toUpperCase() || "U"}
                 </span>
               </div>
@@ -130,11 +134,6 @@ export default function DashboardLayout({
           <div className="hidden lg:block" />
 
           <div className="flex items-center gap-3">
-            {/* Notifications */}
-            <button className="relative rounded-md p-2 hover:bg-accent transition-colors">
-              <Bell className="h-5 w-5 text-muted-foreground" />
-              <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500" />
-            </button>
 
             {/* User dropdown */}
             <div className="relative">
@@ -142,8 +141,8 @@ export default function DashboardLayout({
                 onClick={() => setUserMenuOpen(!userMenuOpen)}
                 className="flex items-center gap-2 rounded-md px-3 py-1.5 hover:bg-accent transition-colors"
               >
-                <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center">
-                  <span className="text-xs font-semibold text-primary">
+                <div className="h-8 w-8 rounded bg-secondary flex items-center justify-center">
+                  <span className="text-xs font-semibold text-foreground">
                     {user?.full_name?.charAt(0) || user?.username?.charAt(0)?.toUpperCase() || "U"}
                   </span>
                 </div>
@@ -174,7 +173,7 @@ export default function DashboardLayout({
                         setUserMenuOpen(false);
                         logout();
                       }}
-                      className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-red-600 hover:bg-accent transition-colors"
+                      className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-red-700 hover:bg-accent transition-colors"
                     >
                       <LogOut className="h-4 w-4" />
                       Sign Out

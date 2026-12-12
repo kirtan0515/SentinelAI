@@ -19,6 +19,7 @@ from uuid import UUID
 import structlog
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import settings
 from app.guardrails.manager import GuardrailsManager
 from app.models.user import User
 from app.schemas.chat import ChatRequest, ChatResponse, ChatSessionResponse, SecurityCheckResult
@@ -55,7 +56,7 @@ class ChatService:
         4. Create response
         5. Log to audit trail
         """
-        model = request.model or "llama3"
+        model = request.model or settings.DEFAULT_MODEL
         message_for_llm = prompt_override or request.message
 
         # === Input Guardrails ===
