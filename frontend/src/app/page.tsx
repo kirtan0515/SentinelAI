@@ -78,7 +78,7 @@ export default function LandingPage() {
               </a>
             </div>
             <p className="mt-6 text-sm text-muted-foreground">
-              A personal project. Chat runs on a free hosted Llama model, so replies
+              A personal project. Chat runs on a free hosted open model, so replies
               are slow at times and the first load can take half a minute.
             </p>
           </div>

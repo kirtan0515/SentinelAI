@@ -60,7 +60,7 @@ async def list_providers(
             {
                 "id": "groq",
                 "name": "Groq (Free)",
-                "models": ["llama-3.1-8b-instant", "llama-3.3-70b-versatile"],
+                "models": ["openai/gpt-oss-20b", "openai/gpt-oss-120b"],
                 "status": health.get("groq", "unknown"),
             },
             {
