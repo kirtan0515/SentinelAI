@@ -4,6 +4,8 @@ A security gateway for LLM applications. Sits between users and AI models (GPT-4
 
 Built because I wanted to understand how enterprise AI security actually works at the system level — not just "add a regex filter" but a proper multi-layer detection pipeline with scoring, fallbacks, and audit trails.
 
+**Live demo:** https://sentinel-ai-vb2f.vercel.app (free tier, the first load can take about 30 seconds)
+
 ## What it does
 
 ```
