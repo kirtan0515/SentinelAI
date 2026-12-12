@@ -1,5 +1,5 @@
 """
-Groq Provider - free hosted Llama models via Groq's OpenAI-compatible API.
+Groq Provider - free hosted open models via Groq's OpenAI-compatible API.
 """
 import structlog
 
@@ -32,7 +32,7 @@ class GroqProvider(OpenAIProvider):
         try:
             client = self._get_client()
             await client.chat.completions.create(
-                model="llama-3.1-8b-instant",
+                model="openai/gpt-oss-20b",
                 messages=[{"role": "user", "content": "ping"}],
                 max_tokens=1,
             )

@@ -217,17 +217,17 @@ SUPPORTED_MODELS: Dict[str, ModelInfo] = {
         is_local=True,
     ),
     # Groq (free hosted Llama, OpenAI-compatible API)
-    "llama-3.1-8b-instant": ModelInfo(
-        id="llama-3.1-8b-instant",
+    "openai/gpt-oss-20b": ModelInfo(
+        id="openai/gpt-oss-20b",
         provider=Provider.GROQ,
-        display_name="Llama 3.1 8B (Groq, Free)",
+        display_name="GPT-OSS 20B (Groq, Free)",
         max_tokens=4096,
         max_context_window=131072,
     ),
-    "llama-3.3-70b-versatile": ModelInfo(
-        id="llama-3.3-70b-versatile",
+    "openai/gpt-oss-120b": ModelInfo(
+        id="openai/gpt-oss-120b",
         provider=Provider.GROQ,
-        display_name="Llama 3.3 70B (Groq, Free)",
+        display_name="GPT-OSS 120B (Groq, Free)",
         max_tokens=4096,
         max_context_window=131072,
     ),
