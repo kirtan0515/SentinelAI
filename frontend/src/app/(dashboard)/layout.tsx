@@ -17,7 +17,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useAuthStore } from "@/lib/auth";
+import { useAuth } from "@/hooks/useAuth";
 
 const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === "true";
 
@@ -44,7 +44,7 @@ export default function DashboardLayout({
   const pathname = usePathname();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  const { user, logout } = useAuthStore();
+  const { user, logout } = useAuth();
 
   return (
     <div className="flex min-h-screen">
@@ -110,10 +110,10 @@ export default function DashboardLayout({
               </div>
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">
-                  {user?.full_name || user?.username || "User"}
+                  {user?.full_name || user?.username || "Signed in"}
                 </p>
                 <p className="text-xs text-muted-foreground truncate">
-                  {user?.email || "user@example.com"}
+                  {user?.email || ""}
                 </p>
               </div>
             </div>
@@ -148,10 +148,10 @@ export default function DashboardLayout({
                 </div>
                 <div className="hidden sm:block text-left">
                   <p className="text-sm font-medium">
-                    {user?.full_name || user?.username || "Admin"}
+                    {user?.full_name || user?.username || ""}
                   </p>
                   <p className="text-xs text-muted-foreground capitalize">
-                    {user?.role || "admin"}
+                    {user?.role || ""}
                   </p>
                 </div>
                 <ChevronDown className="h-4 w-4 text-muted-foreground" />

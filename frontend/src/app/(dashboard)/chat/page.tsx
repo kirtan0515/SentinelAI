@@ -62,7 +62,6 @@ export default function ChatPage() {
       id: crypto.randomUUID(),
       role: "user",
       content,
-      securityScore: 0.98,
       timestamp: new Date(),
     };
     setMessages((prev) => [...prev, userMsg]);
