@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import {
   Send,
   Shield,
@@ -106,8 +108,8 @@ export default function ChatPage() {
         role: "assistant",
         content: data.message || data.response,
         securityScore: 1 - (data.security_score ?? 0.05),
-        tokensUsed: data.tokens_used ?? Math.floor(Math.random() * 500) + 50,
-        latencyMs: data.latency_ms ?? Math.floor(Math.random() * 200) + 80,
+        tokensUsed: data.tokens_used ?? undefined,
+        latencyMs: data.latency_ms ?? undefined,
         timestamp: new Date(),
       };
       setMessages((prev) => [...prev, assistantMsg]);
@@ -226,7 +228,13 @@ export default function ChatPage() {
                     : "bg-muted"
               )}
             >
-              <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+              {msg.role === "assistant" && !msg.blocked ? (
+                <div className="chat-markdown text-sm">
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
+                </div>
+              ) : (
+                <p className="text-sm whitespace-pre-wrap">{msg.content}</p>
+              )}
               {/* Metadata row */}
               {(msg.securityScore !== undefined || msg.tokensUsed) && (
                 <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-border/50 pt-2">
@@ -246,7 +254,7 @@ export default function ChatPage() {
                   )}
                   {msg.latencyMs && (
                     <span className="text-[10px] text-muted-foreground">
-                      {msg.latencyMs}ms
+                      {msg.latencyMs >= 1000 ? `${(msg.latencyMs / 1000).toFixed(1)} s` : `${Math.round(msg.latencyMs)} ms`}
                     </span>
                   )}
                 </div>
