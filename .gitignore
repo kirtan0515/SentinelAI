@@ -100,3 +100,6 @@ logs/
 *.key
 *.crt
 secrets/
+
+# personal notes
+docs/HANDOFF.md
