@@ -1,0 +1,29 @@
+# Free Supabase projects pause after about a week without activity, which takes
+# the demo down. This wakes the Render backend and makes it run one database
+# query (a login for an account that doesn't exist, so nothing is written).
+name: Keep demo alive
+
+on:
+  schedule:
+    - cron: "0 14 */3 * *" # every 3 days, 14:00 UTC
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Wake backend and touch the database
+        env:
+          API: https://sentinelai-backend-3qgu.onrender.com
+        run: |
+          # the backend may be asleep, so give it a few tries
+          for i in 1 2 3 4 5; do
+            if curl -fsS -m 90 "$API/health"; then break; fi
+            echo "not up yet, retrying"; sleep 20
+          done
+          code=$(curl -s -m 60 -o /dev/null -w "%{http_code}" -X POST "$API/api/v1/auth/login" \
+            -H "Content-Type: application/json" \
+            -d '{"email":"keepalive@example.com","password":"not-a-real-account"}')
+          echo "login check returned $code"
+          # 401 means the API reached the database and found no such user
+          test "$code" = "401"
